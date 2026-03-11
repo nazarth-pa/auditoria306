@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Аудиторія 306 — Освітній простір</title>
+  <meta name="description" content="Офіційний сайт навчального простору «Аудиторія 306»: розклад занять, курси, матеріали, новини та контакти." />
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --primary: #2a67d1;
+      --primary-dark: #1f4fa5;
+      --accent: #16a085;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 10px 25px rgba(31, 41, 55, 0.08);
+      --radius: 14px;
+      --container: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--container));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 64px 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin-top: 0;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1f4fa5, #2a67d1 55%, #3e83ff);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(20, 44, 90, 0.22);
+    }
+
+    .header-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .nav a {
+      padding: 0.48rem 0.72rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .nav a:hover {
+      background: rgba(255, 255, 255, 0.16);
+      opacity: 1;
+    }
+
+    .hero {
+      background: radial-gradient(circle at right top, rgba(42, 103, 209, 0.18), transparent 45%),
+        linear-gradient(#eef4ff, #f7f9fc);
+      padding: 72px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+      background: rgba(42, 103, 209, 0.12);
+      border: 1px solid rgba(42, 103, 209, 0.16);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 2.8vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.4rem;
+    }
+
+    .btn {
+      display: inline-block;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(42, 103, 209, 0.26);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-dark);
+      border: 1px solid rgba(31, 79, 165, 0.3);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+    }
+
+    .hero-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--muted);
+    }
+
+    .hero-list li + li {
+      margin-top: 0.5rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-bottom: 0.55rem;
+      font-size: 1.12rem;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #edf3ff;
+      color: #163266;
+      font-size: 0.95rem;
+    }
+
+    .materials {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .material-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .notice {
+      border-left: 4px solid var(--accent);
+      background: #effcf8;
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    form {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: #334155;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    input,
+    textarea,
+    select {
+      border: 1px solid #ccd3de;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font: inherit;
+      background: #fff;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 2px solid rgba(42, 103, 209, 0.2);
+      border-color: var(--primary);
+    }
+
+    .footer {
+      margin-top: 2rem;
+      background: #10213f;
+      color: #dae5ff;
+      padding: 26px 0;
+      font-size: 0.93rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .cards,
+      .materials,
+      .split {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-wrap">
+      <div class="brand">Аудиторія 306</div>
+      <nav class="nav" aria-label="Головне меню">
+        <a href="#about">Про нас</a>
+        <a href="#courses">Курси</a>
+        <a href="#schedule">Розклад</a>
+        <a href="#materials">Матеріали</a>
+        <a href="#events">Події</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Офіційний освітній сайт</span>
+          <h1>Навчальний простір «Аудиторія 306»</h1>
+          <p>
+            Єдиний цифровий центр для учнів, студентів, батьків та викладачів:
+            актуальний розклад, навчальні матеріали, оголошення й швидка комунікація.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#schedule">Переглянути розклад</a>
+            <a class="btn btn-outline" href="#feedback">Поставити запитання</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Ключові переваги">
+          <h2>Що ви знайдете на сайті</h2>
+          <ul class="hero-list">
+            <li>Новини та важливі оголошення навчального процесу.</li>
+            <li>Розклад занять і повідомлення про зміни.</li>
+            <li>Домашні завдання, матеріали та підготовка до іспитів.</li>
+            <li>Форму для зворотного зв’язку та запису на курси.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2>Про «Аудиторію 306»</h2>
+        <p class="muted">
+          «Аудиторія 306» — сучасний освітній простір для проведення занять,
+          консультацій і тематичних подій. Наш сайт створено, щоб об’єднати всю
+          важливу інформацію в одному місці та спростити взаємодію між усіма
+          учасниками навчального процесу.
+        </p>
+        <div class="cards">
+          <article class="card">
+            <h3>Для учнів і студентів</h3>
+            <p>Швидкий доступ до розкладу, домашніх завдань та навчальних матеріалів.</p>
+          </article>
+          <article class="card">
+            <h3>Для батьків</h3>
+            <p>Актуальна інформація про освітній процес, події та контакти викладачів.</p>
+          </article>
+          <article class="card">
+            <h3>Для абітурієнтів</h3>
+            <p>Опис курсів, умов навчання та можливість онлайн-запису.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="container">
+        <h2>Курси та предмети</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Математика</h3>
+            <p class="muted">Алгебра, геометрія, підготовка до НМТ/іспитів, індивідуальні консультації.</p>
+          </article>
+          <article class="card">
+            <h3>Українська мова</h3>
+            <p class="muted">Граматика, практика письма, підготовка до тестування й контрольних робіт.</p>
+          </article>
+          <article class="card">
+            <h3>Англійська мова</h3>
+            <p class="muted">Розмовна практика, академічна лексика, підготовка до екзаменів.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="container">
+        <h2>Розклад занять</h2>
+        <div class="table-wrap">
+          <table aria-label="Тижневий розклад">
+            <thead>
+              <tr>
+                <th>День</th>
+                <th>Час</th>
+                <th>Предмет</th>
+                <th>Викладач</th>
+                <th>Аудиторія</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Понеділок</td>
+                <td>16:00–17:30</td>
+                <td>Математика</td>
+                <td>Ірина Коваль</td>
+                <td>306</td>
+              </tr>
+              <tr>
+                <td>Вівторок</td>
+                <td>17:45–19:15</td>
+                <td>Українська мова</td>
+                <td>Олег Сидоренко</td>
+                <td>306</td>
+              </tr>
+              <tr>
+                <td>Четвер</td>
+                <td>16:00–17:30</td>
+                <td>Англійська мова</td>
+                <td>Марина Лісова</td>
+                <td>306</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="materials">
+      <div class="container">
+        <h2>Навчальні матеріали та завдання</h2>
+        <div class="materials">
+          <article class="card">
+            <h3>Матеріали тижня</h3>
+            <p class="muted">Презентації, конспекти та приклади задач для самостійного опрацювання.</p>
+            <a href="#" class="material-link">Завантажити добірку PDF</a>
+          </article>
+          <article class="card">
+            <h3>Домашні завдання</h3>
+            <p class="muted">Перелік актуальних завдань із дедлайнами для кожного предмета.</p>
+            <a href="#" class="material-link">Відкрити список завдань</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="events">
+      <div class="container split">
+        <article class="card">
+          <h2>Календар подій</h2>
+          <ul class="hero-list">
+            <li><strong>12 жовтня:</strong> Відкрита консультація для абітурієнтів.</li>
+            <li><strong>19 жовтня:</strong> Пробний тест з математики.</li>
+            <li><strong>26 жовтня:</strong> Батьківська онлайн-зустріч.</li>
+          </ul>
+        </article>
+        <article class="notice" aria-live="polite">
+          <h3>Оголошення</h3>
+          <p>
+            У разі зміни розкладу інформація з’являється на сайті заздалегідь.
+            Рекомендуємо перевіряти розклад щодня перед заняттями.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="feedback">
+      <div class="container split">
+        <div>
+          <h2>Запис на курс та зворотний зв’язок</h2>
+          <p class="muted">
+            Заповніть форму, якщо хочете поставити запитання, записатися на заняття
+            або отримати консультацію. Ми зв’яжемося з вами найближчим часом.
+          </p>
+        </div>
+        <form>
+          <label>Ім’я
+            <input type="text" name="name" placeholder="Ваше ім’я" required />
+          </label>
+          <label>Email
+            <input type="email" name="email" placeholder="example@email.com" required />
+          </label>
+          <label>Тема звернення
+            <select name="topic" required>
+              <option value="">Оберіть тему</option>
+              <option>Запис на курс</option>
+              <option>Питання щодо розкладу</option>
+              <option>Питання щодо матеріалів</option>
+            </select>
+          </label>
+          <label>Повідомлення
+            <textarea name="message" rows="4" placeholder="Ваше запитання"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Надіслати</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <p><strong>Аудиторія 306</strong> • м. Київ • вул. Освітня, 12</p>
+      <p>Телефон: +380 (67) 000-30-06 • Email: info@auditoria306.ua</p>
+      <p>© 2026 Аудиторія 306. Усі права захищено.</p>
+    </div>
+  </footer>
+</body>
+</html>
